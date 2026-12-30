@@ -1,0 +1,6 @@
+{
+  "name": "BREACHLINE",
+  "description": "Real-time multiplayer 3D tactical FPS with destructible arenas, AI bot opponents, custom maps, gun skins, matchmaking, voice chat, and global leaderboards.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0d11;
+    color: #f4f1ea;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+.font-display-tight {
+  font-family: var(--font-display);
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78), 0 0 10px rgba(0, 0, 0, 0.42);
+}
+
+.upscale-sharpen {
+  filter: contrast(1.04) saturate(1.05);
+}
+
+/* Heavyweight military-grade tactical glass surface */
+.tac-panel {
+  background-color: rgba(12, 14, 18, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Tactile chamfered button with solid 3px left crimson bar & 85ms mechanical response */
+.tac-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: rgba(14, 16, 20, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-left: 3px solid #d92626;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  transition:
+    background-color 85ms ease-out,
+    border-color 85ms ease-out,
+    transform 85ms ease-out,
+    box-shadow 85ms ease-out;
+  cursor: pointer;
+}
+
+.tac-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 48%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.tac-btn:hover {
+  background-color: rgba(24, 18, 20, 0.92);
+  border-color: rgba(217, 38, 38, 0.55);
+  border-left-color: #ef3b3b;
+  box-shadow: inset 1px 0 14px rgba(217, 38, 38, 0.18);
+}
+
+.tac-btn:hover::after {
+  transform: translateX(115%);
+}
+
+.tac-btn .tac-btn-label {
+  transition: transform 85ms ease-out;
+}
+
+.tac-btn:hover .tac-btn-label {
+  transform: translateX(3px);
+}
+
+.tac-btn:active {
+  transform: scale(0.985);
+}
+
+.tac-btn-primary {
+  background-color: rgba(185, 28, 28, 0.9);
+  border-color: rgba(255, 110, 110, 0.38);
+  border-left: 3px solid #ff5c5c;
+}
+
+.tac-btn-primary:hover {
+  background-color: rgba(217, 38, 38, 0.96);
+  border-color: rgba(255, 160, 160, 0.58);
+  border-left-color: #ff9a9a;
+}
+
+.tac-btn-secondary {
+  border-left-color: rgba(255, 255, 255, 0.28);
+}
+
+.tac-btn-secondary:hover {
+  border-left-color: #d92626;
+}
+
+/* Custom sleek dark matte range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']:focus {
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #262930;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #d92626;
+  border: 2px solid #f4f1ea;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+input[type='range']:hover::-webkit-slider-thumb {
+  background: #ef4444;
+  transform: scale(1.08);
+}
+
+input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #262930;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #d92626;
+  border: 2px solid #f4f1ea;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+input[type='range']:hover::-moz-range-thumb {
+  background: #ef4444;
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tac-btn,
+  .tac-btn::after,
+  .tac-btn .tac-btn-label {
+    transition: none;
+  }
+}
